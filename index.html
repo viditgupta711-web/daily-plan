@@ -150,7 +150,8 @@
 
     <!-- Body sub-tabs -->
     <div id="bodyTabs" class="hidden max-w-md mx-auto px-3 pb-3">
-      <div class="grid grid-cols-2 gap-1 bg-white/10 rounded-xl p-1">
+      <div class="grid grid-cols-3 gap-1 bg-white/10 rounded-xl p-1">
+        <button data-body="cut" class="body-btn rounded-lg py-2 text-sm font-semibold transition">📏 Cut</button>
         <button data-body="skin" class="body-btn rounded-lg py-2 text-sm font-semibold transition">✨ Skin</button>
         <button data-body="hair" class="body-btn rounded-lg py-2 text-sm font-semibold transition">💆 Hair</button>
       </div>
@@ -186,6 +187,7 @@
     <section id="view-diet"   class="hidden"></section>
     <section id="view-skin"   class="hidden"></section>
     <section id="view-hair"   class="hidden"></section>
+    <section id="view-cut"    class="hidden"></section>
     <section id="view-photos" class="hidden"></section>
     <section id="view-bench"  class="hidden"></section>
     <section id="view-sadhana" class="hidden"></section>
@@ -465,11 +467,11 @@
 
   /* From the Gym & Diet Dashboard — the guiding plan from 19 Oct 2026. */
   SEED.gym = [{"key": "restMon", "label": "Rest", "day": "Monday", "lead": "Rest day", "time": "", "mins": "No gym", "note": "Rest day — no gym. Recovery is part of the programme.", "exs": []}, {"key": "pullA", "label": "Pull A", "day": "Tuesday", "lead": "Lats, upper back, RDL", "time": "18:15–19:30", "mins": "", "note": "Warm-up, stretching and cool-down sit inside the session window.", "exs": [{"n": "Lat pulldown, wide grip", "sets": 4, "setsL": "4", "reps": "8–12", "rest": "", "why": "Drive elbows down to your back pockets; bar to upper chest, lean back slightly. · Backbone lift", "pri": ["lats"], "sec": ["biceps", "rhomboids", "rearDelts", "forearms"], "vid": "", "vidT": ""}, {"n": "Seated cable row", "sets": 3, "setsL": "3", "reps": "8–12", "rest": "", "why": "Chest tall, pull the handle to your navel and squeeze the shoulder blades. · Backbone lift; elbows tucked", "pri": ["lats", "rhomboids"], "sec": ["rearDelts", "biceps", "traps", "forearms"], "vid": "", "vidT": ""}, {"n": "Romanian deadlift", "sets": 3, "setsL": "3", "reps": "8–10", "rest": "", "why": "Soft knees, push hips back, bar close to the legs; stop when hamstrings are stretched. · Weekly RDL", "pri": ["hamstrings", "glutes"], "sec": ["lowerBack", "forearms"], "vid": "JCXUYuzwNrM", "vidT": "How To: Romanian Deadlift (Barbell) — ScottHermanFitness"}, {"n": "Chest-supported DB row", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Chest stays on the pad; row elbows back towards the hips.", "pri": ["rhomboids", "lats"], "sec": ["rearDelts", "biceps", "traps"], "vid": "", "vidT": ""}, {"n": "Barbell curl", "sets": 3, "setsL": "3", "reps": "8–12", "rest": "", "why": "Elbows pinned to your sides; no swinging.", "pri": ["biceps"], "sec": ["forearms"], "vid": "kwG2ipFRgfo", "vidT": "How to Do a Barbell Curl — Howcast"}, {"n": "Barbell shrug", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Lift shoulders straight up to the ears, pause, lower slowly. No rolling.", "pri": ["traps"], "sec": ["forearms"], "vid": "", "vidT": ""}, {"n": "Face pull", "sets": 2, "setsL": "2", "reps": "12–15", "rest": "", "why": "Rope to the eyes, elbows high, pull the rope apart.", "pri": ["rearDelts"], "sec": ["rhomboids", "traps", "delts"], "vid": "rep-qVOkqgk", "vidT": "How To: Face Pull — ScottHermanFitness"}]}, {"key": "pushA", "label": "Push A", "day": "Wednesday", "lead": "Chest, squat, shoulders", "time": "18:15–19:30", "mins": "", "note": "Warm-up, stretching and cool-down sit inside the session window.", "exs": [{"n": "Bench press", "sets": 4, "setsL": "4", "reps": "8–12", "rest": "", "why": "Shoulder blades pinned, bar to lower chest, feet planted.", "pri": ["chest"], "sec": ["delts", "triceps"], "vid": "rT7DgCr-3pg", "vidT": "How To: Barbell Bench Press — ScottHermanFitness"}, {"n": "Back squat", "sets": 3, "setsL": "3", "reps": "8–10", "rest": "", "why": "Brace, sit between the heels, knees track over toes, chest up. · Weekly push-day squat", "pri": ["quads", "glutes"], "sec": ["lowerBack", "abs"], "vid": "bEv6CCg2BC8", "vidT": "How To Get A Huge Squat With Perfect Technique — Jeff Nippard"}, {"n": "Overhead press", "sets": 3, "setsL": "3", "reps": "8–10", "rest": "", "why": "Squeeze glutes, press in a straight line, head through at the top.", "pri": ["delts"], "sec": ["triceps", "traps", "abs"], "vid": "2yjwXTZQDDI", "vidT": "How To: Standing Straight-Bar Overhead Press — ScottHermanFitness"}, {"n": "Lateral raise", "sets": 4, "setsL": "4", "reps": "12–15", "rest": "", "why": "Lead with the elbows to shoulder height; slight bend, no shrug.", "pri": ["delts"], "sec": ["traps"], "vid": "3VcKaXpzqRo", "vidT": "How To: Dumbbell Side Lateral Raise — ScottHermanFitness"}, {"n": "Triceps pushdown", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Elbows locked at your sides; only the forearms move.", "pri": ["triceps"], "sec": ["forearms"], "vid": "2-LAMcpzODU", "vidT": "How To: Tricep Pushdown — ScottHermanFitness"}, {"n": "Pallof press", "sets": 2, "setsL": "2", "reps": "10 / side", "rest": "", "why": "Stand side-on to the cable, press out and hold; don't let it twist you. · Anti-rotation", "pri": ["obliques", "abs"], "sec": ["glutes"], "vid": "AH_QZLm_0-s", "vidT": "Standing Band Resisted Pallof Press — Breathing to Heal"}]}, {"key": "restThu", "label": "Rest Thu", "day": "Thursday", "lead": "Rest day", "time": "", "mins": "No gym", "note": "Rest day — no gym. Recovery is part of the programme.", "exs": []}, {"key": "pullB", "label": "Pull B", "day": "Friday", "lead": "Lats, hinge, arms", "time": "18:15–19:30", "mins": "", "note": "Warm-up, stretching and cool-down sit inside the session window.", "exs": [{"n": "Pull-up (assisted if needed)", "sets": 3, "setsL": "3", "reps": "6–10", "rest": "", "why": "Start from a dead hang, drive elbows down, chin over the bar.", "pri": ["lats"], "sec": ["biceps", "rhomboids", "forearms", "abs"], "vid": "eGo4IYlbE5g", "vidT": "The Perfect Pull Up — Calisthenicmovement"}, {"n": "Seated cable row, close grip", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Neutral grip, elbows close; pull to the belly button. · Backbone lift", "pri": ["lats", "rhomboids"], "sec": ["rearDelts", "biceps", "traps", "forearms"], "vid": "", "vidT": ""}, {"n": "45° back extension", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Hinge at the hips, rise to a straight line, don't over-arch. · Second hinge exposure", "pri": ["lowerBack", "glutes"], "sec": ["hamstrings"], "vid": "ph3pddpKzzw", "vidT": "How to Do Back Extensions — LIVESTRONG"}, {"n": "Lying leg curl", "sets": 2, "setsL": "2", "reps": "10–12", "rest": "", "why": "Hips pressed into the pad; curl heels to glutes.", "pri": ["hamstrings"], "sec": ["calves"], "vid": "", "vidT": ""}, {"n": "Hammer curl", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Thumbs up, elbows still, lower over three seconds.", "pri": ["biceps", "forearms"], "sec": [], "vid": "zC3nLlEvin4", "vidT": "How To: Dumbbell Hammer Curl — ScottHermanFitness"}, {"n": "DB shrug", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Dumbbells at your sides, shoulders straight up, hold one second.", "pri": ["traps"], "sec": ["forearms"], "vid": "cJRVVxmytaM", "vidT": "How To: Dumbbell Shrugs — ScottHermanFitness"}, {"n": "Cable Y-raise", "sets": 2, "setsL": "2", "reps": "12–15", "rest": "", "why": "Raise arms up and out into a Y, thumbs up, light weight.", "pri": ["delts", "traps"], "sec": ["rearDelts"], "vid": "", "vidT": ""}]}, {"key": "legs", "label": "Legs", "day": "Saturday", "lead": "Quads, hamstrings, glutes", "time": "08:00–09:15", "mins": "", "note": "Warm-up, stretching and cool-down sit inside the session window.", "exs": [{"n": "Leg press", "sets": 4, "setsL": "4", "reps": "8–12", "rest": "", "why": "Feet mid-plate, lower until knees near 90°, don't lock out hard.", "pri": ["quads", "glutes"], "sec": ["hamstrings"], "vid": "", "vidT": ""}, {"n": "Hip thrust", "sets": 3, "setsL": "3", "reps": "8–12", "rest": "", "why": "Upper back on the bench, chin tucked, drive hips up and squeeze.", "pri": ["glutes"], "sec": ["hamstrings"], "vid": "SEdqd1n0cvg", "vidT": "How To: Hip Thrust — ScottHermanFitness"}, {"n": "Seated leg curl", "sets": 4, "setsL": "4", "reps": "10–12", "rest": "", "why": "Thigh pad snug; curl fully and control the return.", "pri": ["hamstrings"], "sec": ["calves"], "vid": "", "vidT": ""}, {"n": "Leg extension", "sets": 2, "setsL": "2", "reps": "12–15", "rest": "", "why": "Squeeze at the top for a second; lower slowly.", "pri": ["quads"], "sec": [], "vid": "", "vidT": ""}, {"n": "Standing calf raise", "sets": 4, "setsL": "4", "reps": "10–15", "rest": "", "why": "Full stretch at the bottom, pause at the top.", "pri": ["calves"], "sec": [], "vid": "-M4-G8p8fmc", "vidT": "How to Do a Calf Raise — Howcast"}, {"n": "Tibialis raise", "sets": 2, "setsL": "2", "reps": "15–20", "rest": "", "why": "Back to the wall, heels down, pull toes up high.", "pri": ["tibialis"], "sec": [], "vid": "", "vidT": ""}, {"n": "Suitcase carry", "sets": 3, "setsL": "3", "reps": "30 m / side", "rest": "", "why": "Heavy weight in one hand, stand tall, don't lean; switch sides.", "pri": ["obliques", "forearms"], "sec": ["traps", "glutes", "abs"], "vid": "", "vidT": ""}]}, {"key": "pushB", "label": "Push B", "day": "Sunday", "lead": "Upper chest, delts, triceps", "time": "08:00–09:15", "mins": "", "note": "Warm-up, stretching and cool-down sit inside the session window.", "exs": [{"n": "Incline DB press", "sets": 4, "setsL": "4", "reps": "8–12", "rest": "", "why": "Bench at 30°, lower dumbbells to upper chest, press up and slightly in.", "pri": ["chest", "delts"], "sec": ["triceps"], "vid": "8iPEnn-ltC8", "vidT": "How To: Dumbbell Incline Chest Press — ScottHermanFitness"}, {"n": "Seated DB shoulder press", "sets": 3, "setsL": "3", "reps": "8–12", "rest": "", "why": "Back on the pad, press up without arching.", "pri": ["delts"], "sec": ["triceps", "traps"], "vid": "", "vidT": ""}, {"n": "Cable fly", "sets": 2, "setsL": "2", "reps": "12–15", "rest": "", "why": "Slight bend in the elbows, hug a barrel, squeeze at the middle.", "pri": ["chest"], "sec": ["delts"], "vid": "", "vidT": ""}, {"n": "Lateral raise", "sets": 4, "setsL": "4", "reps": "12–15", "rest": "", "why": "Lead with the elbows to shoulder height; slight bend, no shrug.", "pri": ["delts"], "sec": ["traps"], "vid": "3VcKaXpzqRo", "vidT": "How To: Dumbbell Side Lateral Raise — ScottHermanFitness"}, {"n": "Overhead cable triceps extension", "sets": 3, "setsL": "3", "reps": "10–12", "rest": "", "why": "Elbows by the ears, extend fully overhead, long stretch on the way back.", "pri": ["triceps"], "sec": [], "vid": "", "vidT": ""}, {"n": "Neck flexion and extension", "sets": 2, "setsL": "2", "reps": "15 each", "rest": "", "why": "Slow and light, small range, no jerking.", "pri": ["neck"], "sec": ["traps"], "vid": "", "vidT": ""}]}];
-  SEED.gymNotes = {"progress": ["3–4 sets of 8–12 reps, lowering each rep over 3 seconds.", "When every set reaches 12 clean reps, add 2.5 kg next session.", "Lat pulldown and seated row are the backbone: never skip them.", "In this deficit, hold the weight before cutting sets: keeping strength is the aim until 1 December.", "Warm-up, stretching and cool-down sit inside the session window."], "lifts": [{"lift": "Bench press", "session": "Push A", "now": 40, "target": 42}, {"lift": "Overhead press", "session": "Push A", "now": 26, "target": 28}, {"lift": "Lat pulldown", "session": "Pull A", "now": 40, "target": 42.5}, {"lift": "Seated row", "session": "Pull A", "now": 30, "target": 32.5}, {"lift": "Barbell curl", "session": "Pull A", "now": 17.5, "target": 20}, {"lift": "Incline DB press", "session": "Push B", "now": 15, "target": 17.5}], "volume": [{"m": "Lats", "lo": 12, "hi": 13}, {"m": "Chest", "lo": 9, "hi": 10}, {"m": "Side delts", "lo": 10, "hi": 10}, {"m": "Quads", "lo": 9, "hi": 9}, {"m": "Hamstrings", "lo": 6, "hi": 6}, {"m": "Traps", "lo": 6, "hi": 6}]};
+  SEED.gymNotes = {"progress": ["3–4 sets of 8–12 reps, lowering each rep over 3 seconds.", "When every set reaches 12 clean reps, add 2.5 kg next session.", "Lat pulldown and seated row are the backbone: never skip them.", "In this deficit, hold the weight before cutting sets: keeping strength is the aim until the waist reaches 32 in.", "Warm-up, stretching and cool-down sit inside the session window."], "lifts": [{"lift": "Bench press", "session": "Push A", "now": 40, "target": 42}, {"lift": "Overhead press", "session": "Push A", "now": 26, "target": 28}, {"lift": "Lat pulldown", "session": "Pull A", "now": 40, "target": 42.5}, {"lift": "Seated row", "session": "Pull A", "now": 30, "target": 32.5}, {"lift": "Barbell curl", "session": "Pull A", "now": 17.5, "target": 20}, {"lift": "Incline DB press", "session": "Push B", "now": 15, "target": 17.5}], "volume": [{"m": "Lats", "lo": 12, "hi": 13}, {"m": "Chest", "lo": 9, "hi": 10}, {"m": "Side delts", "lo": 10, "hi": 10}, {"m": "Quads", "lo": 9, "hi": 9}, {"m": "Hamstrings", "lo": 6, "hi": 6}, {"m": "Traps", "lo": 6, "hi": 6}]};
 
   /* ---------------- Diet block --------------- */
   SEED.diet = {
-    headline:"Maintenance is estimated at ~2,475 kcal (range 2,400–2,550). Advised floors: 1,600 kcal and 125 g protein a day. Fibre goal 30 g. Waist goal: 32 in by 1 December.",
+    headline:"Maintenance is estimated at ~2,475 kcal (range 2,400–2,550). Advised floors: 1,600 kcal and 125 g protein a day. Fibre goal 30 g. Waist goal: 32 in, on the plan's pace around mid-January.",
     days: {"training": [{"t": "06:00", "m": "Coffee", "f": "Strong black coffee, no ghee", "n": "", "k": 5, "p": 0, "c": 0, "fa": 0, "fi": 0}, {"t": "07:00", "m": "Meal 1", "f": "1 scoop whey shake; 2 slices wholemeal toast, one with 10 g butter, one with 15 g jam", "n": "", "k": 418, "p": 32, "c": 44, "fa": 12, "fi": 6}, {"t": "12:30", "m": "Meal 2", "f": "Biotiful Kefir Protein Original pot (250 g)", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "16:30", "m": "Meal 3", "f": "Biotiful Kefir Protein Original pot (250 g), pre-gym", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "19:45", "m": "Meal 4", "f": "6 whole boiled eggs with ½ chopped onion, 100 g steamed broccoli, soon after the gym", "n": "", "k": 507, "p": 46, "c": 9, "fa": 32, "fi": 4}], "weekend": [{"t": "07:00", "m": "Pre-gym", "f": "Strong black coffee and 1 banana", "n": "", "k": 110, "p": 1, "c": 27, "fa": 0, "fi": 2}, {"t": "09:30", "m": "Meal 1", "f": "Whey shake and 2 slices of toast (butter, jam), straight after the gym", "n": "", "k": 418, "p": 32, "c": 44, "fa": 12, "fi": 6}, {"t": "13:30", "m": "Meal 2", "f": "Biotiful Kefir Protein Original pot (250 g)", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "16:30", "m": "Meal 3", "f": "Biotiful Kefir Protein Original pot (250 g)", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "20:00", "m": "Meal 4", "f": "6 whole boiled eggs with ½ chopped onion, 100 g steamed broccoli", "n": "", "k": 507, "p": 46, "c": 9, "fa": 32, "fi": 4}], "rest": [{"t": "06:00", "m": "Coffee", "f": "Strong black coffee, no ghee", "n": "", "k": 5, "p": 0, "c": 0, "fa": 0, "fi": 0}, {"t": "07:00", "m": "Meal 1", "f": "1 scoop whey shake; 2 slices wholemeal toast, one with 10 g butter, one with 15 g jam", "n": "", "k": 418, "p": 32, "c": 44, "fa": 12, "fi": 6}, {"t": "12:30", "m": "Meal 2", "f": "Biotiful Kefir Protein Original pot (250 g)", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "16:30", "m": "Meal 3", "f": "Biotiful Kefir Protein Original pot (250 g)", "n": "", "k": 165, "p": 30, "c": 9, "fa": 1, "fi": 0}, {"t": "20:15", "m": "Meal 4", "f": "6 whole boiled eggs with ½ chopped onion, 100 g steamed broccoli", "n": "", "k": 507, "p": 46, "c": 9, "fa": 32, "fi": 4}]},
     dayNote:{"training": "Training day · Tue Wed Fri — gym 18:15–19:30. Meal 4 soon after the gym.", "weekend": "Weekend · Sat Sun — gym 08:00–09:15. Meal 1 straight after the gym.", "rest": "Rest day · Mon Thu — no gym."},
     fibre: [{"slot": "Wake", "item": "Psyllium husk (isabgol), 5 g in a full glass of water", "fi": 4, "k": 18}, {"slot": "Lunch", "item": "200 g frozen berries stirred into the kefir", "fi": 5, "k": 60}, {"slot": "Meal 3", "item": "15 g chia seeds stirred into the kefir", "fi": 5, "k": 73}, {"slot": "Dinner", "item": "Another 100 g broccoli, green beans or spinach", "fi": 3, "k": 30}, {"slot": "Evening", "item": "Psyllium husk (isabgol), 5 g in a full glass of water", "fi": 4, "k": 18}],
@@ -544,6 +546,27 @@
     {k:'Greying', t:'Cosmetic only, entirely optional, no urgency. Ignore it until everything else is done.'}
   ];
   SEED.hairLoss = 'Androgenetic hair loss is progressive, and treatments preserve far better than they restore. Every month you wait, the ground you are defending gets slightly smaller. Your December Delhi consult is five months away — that is five months of progression you cannot get back. Topical minoxidil is available over the counter in the UK; oral finasteride and dutasteride are prescription decisions. All of them are medical decisions and none of them are mine to make. But a conversation with your GP or a pharmacist is available to you this month, not in December. The honest good news: early-to-moderate pattern change with defensible density is exactly the situation where treatment works best. You are early. That is the whole advantage.';
+
+  /* ---------------- Cut tracker (Body › Cut) ----------------
+     Check-ins are logged ONLY in the 8-Week Cut Plan page (one log, decided 5 Dec 2026).
+     This is a read-only snapshot of that page: refresh SEED.cut.checkins and snapshotAt,
+     then bump sw.js VERSION. Nothing here is stored on the phone. */
+  SEED.cut = {
+    start: '2026-10-06', startWaist: 38.5, goal: 32,
+    // Waist plan by week from 6 Oct, same as the Cut Plan page (weeks 9+ carry on at ~0.45 in a week).
+    plan: [38.5, 37.8, 37.2, 36.8, 36.3, 35.7, 35.3, 34.8, 34.4, 34.0, 33.5, 33.1, 32.6, 32.2, 32.0],
+    snapshotAt: '2026-12-06',
+    checkins: [
+      { date: '2026-10-06', waist: 38.5, weight: 78.0 },
+      { date: '2026-10-12', waist: 38.0, weight: 78.0 },
+      { date: '2026-10-19', waist: 37.0, weight: 76.5 },
+      { date: '2026-10-25', waist: 37.0, weight: 76.0 }
+    ],
+    link: 'https://claude.ai/artifact/XgMTyMnxXgKDQFECk8c1fb',
+    breakFrom: '2026-12-25', breakTo: '2027-01-13',
+    breakNote: 'India trip, eating at maintenance (dates to confirm). Record these weeks, but read nothing into them: 1–2 kg of travel water is not fat.',
+    howTo: 'Every Monday, after the toilet and before food: weigh yourself, then measure the waist at the navel, relaxed, tape level, end of a normal breath.'
+  };
 
   /* ---------------- Benchmarks — twelve pre-dated rows --------------- */
   SEED.benchDays = [0,7,14,21,28,35,42,49,56,63,70,75];
@@ -673,7 +696,7 @@
       skinAM: clone(SEED.skinAM), skinPM: clone(SEED.skinPM), skinCan: clone(SEED.skinCan), skinAhead: clone(SEED.skinAhead),
       hairWeek: clone(SEED.hairWeek), hairStyle: clone(SEED.hairStyle),
       outstanding: SEED.outstanding.map(t => ({ t })), sadhana: clone(SEED.sadhana),
-      surgical: clone(SEED.surgical), threshold: 10, patches: { wedOffice: 1, dash2026: 1 }
+      surgical: clone(SEED.surgical), threshold: 10, patches: { wedOffice: 1, dash2026: 1, cutDates: 1 }
     };
   }
   function saveC() { lsSet(SK.content, JSON.stringify(C)); }
@@ -695,6 +718,7 @@
         migrateContent();
         patchWedOffice();
         patchDashboard();
+        patchCutDates();
         return;
       } catch (e) {}
     }
@@ -741,6 +765,19 @@
     C.patches.dash2026 = 1;
     saveC();
     setTimeout(() => toast('Plan, gym and diet updated from the dashboard'), 600);
+  }
+
+  /* 6 Dec 2026 — the cut runs on past 1 December. Applied once, in place: only the two
+     stale "1 December" sentences change, nothing else in the stored plan. */
+  function patchCutDates() {
+    C.patches = C.patches || {};
+    if (C.patches.cutDates) return;
+    if (C.diet && typeof C.diet.headline === 'string')
+      C.diet.headline = C.diet.headline.replace('Waist goal: 32 in by 1 December.', SEED.diet.headline.match(/Waist goal:[^.]*\./)[0]);
+    const pr = C.gymNotes && C.gymNotes.progress;
+    if (Array.isArray(pr)) C.gymNotes.progress = pr.map(t => t === 'In this deficit, hold the weight before cutting sets: keeping strength is the aim until 1 December.' ? SEED.gymNotes.progress[3] : t);
+    C.patches.cutDates = 1;
+    saveC();
   }
 
   /* Wednesday's session moved to the office gym after work. Applied once, in place,
@@ -1132,7 +1169,7 @@
     $('#waterWidget').classList.toggle('hidden', view !== 'plan');
     const showMap = {
       hard: view === 'hard', gym: view === 'gym', diet: view === 'diet',
-      skin: view === 'body' && bodyTab === 'skin', hair: view === 'body' && bodyTab === 'hair',
+      skin: view === 'body' && bodyTab === 'skin', hair: view === 'body' && bodyTab === 'hair', cut: view === 'body' && bodyTab === 'cut',
       photos: view === 'photos', bench: view === 'bench', sadhana: view === 'sadhana'
     };
     Object.keys(showMap).forEach(k => $('#view-' + k).classList.toggle('hidden', !showMap[k]));
@@ -1149,6 +1186,7 @@
     else if (view === 'diet') renderDiet();
     else if (view === 'body' && bodyTab === 'skin') renderSkin();
     else if (view === 'body' && bodyTab === 'hair') renderHair();
+    else if (view === 'body' && bodyTab === 'cut') renderCut();
     else if (view === 'photos') renderPhotos();
     else if (view === 'bench') renderBench();
     else if (view === 'sadhana') renderSadhana();
@@ -2091,6 +2129,92 @@
       const rec = await IDB.get(img.dataset.ph).catch(() => null);
       if (rec) img.src = rec.data;
     });
+  }
+
+  /* ============================ CUT ============================ */
+  function cutPlanAt(ds) {
+    const P = SEED.cut.plan, t = daysBetween(SEED.cut.start, ds) / 7;
+    if (t <= 0) return P[0];
+    if (t >= P.length - 1) return P[P.length - 1];
+    const i = Math.floor(t); return P[i] + (P[i + 1] - P[i]) * (t - i);
+  }
+  function cutStatus(c) {
+    if (c.date <= SEED.cut.start) return { t:'Starting point', cls:'bg-gray-100 text-gray-600' };
+    if (c.date >= SEED.cut.breakFrom && c.date <= SEED.cut.breakTo) return { t:'Diet break', cls:'bg-amber-50 text-amber-700' };
+    const p = cutPlanAt(c.date);
+    if (c.waist <= p - 0.2) return { t:'Ahead of plan', cls:'bg-emerald-50 text-emerald-700' };
+    if (c.waist <= p + 0.3) return { t:'On plan', cls:'bg-blue-50 text-blue-700' };
+    return { t:'Behind plan', cls:'bg-red-50 text-red-700' };
+  }
+  function addDays(ds, n) { const d = new Date(ds + 'T00:00'); d.setDate(d.getDate() + n); return dstr(d); }
+  function cutChart(today) {
+    const S = SEED.cut, W = 320, H = 150, L = 6, R = 30, T = 10, B = 22;
+    const end = addDays(S.start, (S.plan.length - 1) * 7);
+    const last = [end, today, ...S.checkins.map(c => c.date)].sort().pop();
+    const span = Math.max(1, daysBetween(S.start, last));
+    const lo = Math.min(31.5, ...S.checkins.map(c => Math.floor(c.waist - 0.5))), hi = Math.max(39, ...S.checkins.map(c => Math.ceil(c.waist + 0.3)));
+    const X = ds => L + daysBetween(S.start, ds) / span * (W - L - R);
+    const Y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    let g = '';
+    const bx0 = X(S.breakFrom), bx1 = Math.min(X(S.breakTo), W - R);
+    if (bx0 < W - R) g += `<rect x="${bx0.toFixed(1)}" y="${T}" width="${(bx1 - bx0).toFixed(1)}" height="${H - T - B}" fill="#d97706" fill-opacity=".10"/>
+      <text x="${((bx0 + bx1) / 2).toFixed(1)}" y="${T + 10}" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">India</text>`;
+    for (let v = Math.ceil(lo); v <= hi; v++) {
+      g += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#eef0f2"/>
+        <text x="${W - 2}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#9ca3af">${v}</text>`;
+    }
+    g += `<line x1="${L}" x2="${W - R}" y1="${Y(S.goal).toFixed(1)}" y2="${Y(S.goal).toFixed(1)}" stroke="#059669" stroke-dasharray="4 3"/>`;
+    [0, 4, 8, 12].forEach(w => { const ds = addDays(S.start, w * 7); if (ds <= last) g += `<text x="${X(ds).toFixed(1)}" y="${H - 6}" text-anchor="${w ? 'middle' : 'start'}" font-size="9" fill="#9ca3af">${shortDate(ds)}</text>`; });
+    if (today >= S.start && today <= last) g += `<line x1="${X(today).toFixed(1)}" x2="${X(today).toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#6b7280" stroke-opacity=".5"/>
+      <text x="${(X(today) - 3).toFixed(1)}" y="${T + 8}" text-anchor="end" font-size="8" fill="#6b7280">Today</text>`;
+    g += `<path d="${S.plan.map((v, i) => (i ? 'L' : 'M') + X(addDays(S.start, i * 7)).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ')}" fill="none" stroke="#1d5fa0" stroke-width="2"/>`;
+    const cs = [...S.checkins].sort((a, b) => a.date.localeCompare(b.date));
+    if (cs.length > 1) g += `<path d="${cs.map((c, i) => (i ? 'L' : 'M') + X(c.date).toFixed(1) + ' ' + Y(c.waist).toFixed(1)).join(' ')}" fill="none" stroke="#a8321f" stroke-width="2.5"/>`;
+    cs.forEach(c => g += `<circle cx="${X(c.date).toFixed(1)}" cy="${Y(c.waist).toFixed(1)}" r="3.5" fill="#a8321f" stroke="#fff" stroke-width="1.2"/>`);
+    return `<svg viewBox="0 0 ${W} ${H}" class="w-full" role="img" aria-label="Waist plan by week against your check-ins">${g}</svg>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-gray-500 mt-1">
+        <span class="inline-flex items-center gap-1.5"><i class="inline-block w-3.5 h-0.5" style="background:#1d5fa0"></i>Plan</span>
+        <span class="inline-flex items-center gap-1.5"><i class="inline-block w-2 h-2 rounded-full" style="background:#a8321f"></i>Your check-ins</span>
+        <span class="inline-flex items-center gap-1.5"><i class="inline-block w-3.5 border-t border-dashed" style="border-color:#059669"></i>32 in goal</span></div>`;
+  }
+  function renderCut() {
+    const S = SEED.cut, today = todayStr();
+    const cs = [...S.checkins].sort((a, b) => a.date.localeCompare(b.date));
+    const first = cs[0], lastC = cs[cs.length - 1];
+    const week = Math.floor(daysBetween(S.start, today) / 7) + 1;
+    const planNow = cutPlanAt(today);
+    const ageDays = lastC ? daysBetween(lastC.date, today) : null;
+    const st = lastC ? cutStatus(lastC) : null;
+    const gap = lastC ? Math.round((lastC.waist - S.goal) * 10) / 10 : null;
+    const goalWeek = S.plan.indexOf(S.goal);
+    let h = infoBox('Cut — waist to ' + S.goal + ' in', esc(S.howTo), '#a8321f');
+    h += `<a href="${S.link}" target="_blank" rel="noopener" class="mt-3 w-full bg-brand text-white font-bold py-3.5 rounded-2xl active:opacity-90 transition flex items-center justify-center gap-2 no-underline">Log a check-in in the Cut Plan ↗</a>
+      <p class="text-[11px] text-gray-400 text-center mt-1.5 px-2">Check-ins are kept in the Cut Plan only. This tab shows a copy, last updated ${esc(shortDate(S.snapshotAt))}.</p>`;
+    h += `<div class="grid grid-cols-3 gap-2 mt-4">
+      ${card(`<div class="p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-gray-400">Week</p><p class="text-2xl font-extrabold tabular">${week}</p><p class="text-[11px] text-gray-400">since ${esc(shortDate(S.start))}</p></div>`)}
+      ${card(`<div class="p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-gray-400">Last waist</p><p class="text-2xl font-extrabold tabular">${lastC ? lastC.waist : '–'}<span class="text-sm font-semibold text-gray-400">"</span></p><p class="text-[11px] text-gray-400">${gap != null ? gap + ' in to go' : 'no check-ins'}</p></div>`)}
+      ${card(`<div class="p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-gray-400">Plan today</p><p class="text-2xl font-extrabold tabular">${planNow.toFixed(1)}<span class="text-sm font-semibold text-gray-400">"</span></p><p class="text-[11px] text-gray-400">32 in ~${esc(shortDate(addDays(S.start, goalWeek * 7)))}</p></div>`)}
+    </div>`;
+    if (ageDays != null && ageDays > 10) h += `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mt-3">
+      <p class="text-xs font-semibold text-amber-800">The last check-in was ${esc(shortDate(lastC.date))}, ${Math.floor(ageDays / 7)} weeks ago.</p>
+      <p class="text-[11px] text-amber-700 mt-1">The plan says about ${planNow.toFixed(1)} in by now. Measure on Monday and log it in the Cut Plan.</p></div>`;
+    h += secTitle('Waist against the plan');
+    h += card(`<div class="p-4">${cutChart(today)}
+      <p class="text-[11px] text-gray-400 leading-relaxed mt-2">${esc(S.breakNote)}</p></div>`);
+    if (cs.length > 1 && first.weight != null && lastC.weight != null) {
+      const wks = daysBetween(first.date, lastC.date) / 7;
+      h += `<p class="text-[11px] text-gray-500 mt-2 px-1">Down ${(first.waist - lastC.waist).toFixed(1)} in and ${(first.weight - lastC.weight).toFixed(1)} kg since ${esc(shortDate(first.date))}${wks >= 1 ? ', about ' + ((first.weight - lastC.weight) / wks).toFixed(2) + ' kg a week' : ''}.</p>`;
+    }
+    h += secTitle('Check-ins');
+    h += [...cs].reverse().map((c, i, arr) => {
+      const prev = arr[i + 1], s = cutStatus(c), ch = prev ? Math.round((c.waist - prev.waist) * 10) / 10 : null;
+      return `<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3.5 mb-2 flex items-center gap-3">
+        <div class="flex-1 min-w-0"><p class="text-sm font-bold">${esc(shortDate(c.date))} · ${c.waist}"${c.weight != null ? ` <span class="font-semibold text-gray-400">· ${c.weight} kg</span>` : ''}</p>
+        <p class="text-[11px] text-gray-400">${ch == null ? '—' : (ch > 0 ? '+' : ch < 0 ? '−' : '±') + Math.abs(ch).toFixed(1) + ' in on the week before'} · plan ${cutPlanAt(c.date).toFixed(1)}"</p></div>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${s.cls}">${s.t}</span></div>`;
+    }).join('');
+    h += `<p class="text-[11px] text-gray-400 leading-relaxed mt-3 px-1">Track the waist, not the scale: weight swings 1–1.5 kg on water and food alone. The old weekly benchmarks from the 75-day block are still on the Bench tab.</p>`;
+    $('#view-cut').innerHTML = h;
   }
 
   /* ============================ BENCH ============================ */
